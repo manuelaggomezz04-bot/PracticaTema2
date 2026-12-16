@@ -1,9 +1,15 @@
 
 
 public class Cuenta {
+	/**
+	 * Representa una cuenta bancaria asociada a un cliente.
+	 */
 	public int numeroCuenta;
 	public double saldo;
 	public Cliente cliente;
+	/**
+	 * Constructor por defecto de Cuenta.
+	 */
 
 	public Cuenta() {
 		numeroCuenta = 0;

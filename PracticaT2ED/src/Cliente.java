@@ -1,9 +1,15 @@
 
 
 public class Cliente {
+	/**
+	 * Representa un cliente del banco.
+	 */
 	public String dni;
 	public String nombre;
 	public String direccion;
+	/**
+	 * Constructor por defecto de Cliente.
+	 */
 
 	public Cliente() {
 		dni = "";
@@ -16,6 +22,7 @@ public class Cliente {
 		this.nombre = nombre;
 		this.direccion = direccion;
 	}
+	//Mostrar pantalla
 
 	public void mostrarCliente() {
 		System.out.println("DNI: " + dni);
