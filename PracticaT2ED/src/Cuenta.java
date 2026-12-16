@@ -1,38 +1,39 @@
 
-public class Cuenta {
 
-	 int numeroCuenta;
-	 double saldo;
-	 Cliente cliente;
-	 public Cuenta(int numeroCuenta, double saldo, Cliente cliente) {
-		super();
+public class Cuenta {
+	public int numeroCuenta;
+	public double saldo;
+	public Cliente cliente;
+
+	public Cuenta() {
+		numeroCuenta = 0;
+		saldo = 0.0;
+		cliente = null;
+	}
+
+	public Cuenta(int numeroCuenta, double saldo, Cliente cliente) {
 		this.numeroCuenta = numeroCuenta;
 		this.saldo = saldo;
 		this.cliente = cliente;
-	 }
-	 public int getNumeroCuenta() {
-		 return numeroCuenta;
-	 }
-	 public void setNumeroCuenta(int numeroCuenta) {
-		 this.numeroCuenta = numeroCuenta;
-	 }
-	 public double getSaldo() {
-		 return saldo;
-	 }
-	 public void setSaldo(double saldo) {
-		 this.saldo = saldo;
-	 }
-	 public Cliente getCliente() {
-		 return cliente;
-	 }
-	 public void setCliente(Cliente cliente) {
-		 this.cliente = cliente;
-	 }
+	}
 
-	 public void mostarCuenta() {
-		 System.out.println("Numero de cuenta: " +numeroCuenta);
-		 System.out.println("Saldo: " +saldo);
-		 System.out.println("Cliente: " +cliente);
-		
+	public void mostrarSaldo() {
+		System.out.println("La cuenta de " + cliente.nombre + " tiene " + saldo + " euros.");
+	}
+
+	public void ingresar(double cantidad) {
+		saldo = saldo + cantidad;
+		System.out.println("Ingreso de " + cantidad + " euros.");
+	}
+
+	public void retirar(double cantidad) {
+		saldo = saldo - cantidad;
+		System.out.println("Retirada de " + cantidad + " euros.");
+	}
+
+	public void transferir(Cuenta destino, double cantidad) {
+		retirar(cantidad);
+		destino.ingresar(cantidad);
+		System.out.println("Transferencia de " + cantidad + " euros.");
 	}
 }
